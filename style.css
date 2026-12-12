@@ -269,3 +269,64 @@ footer { text-align: center; color: #6f6361; padding: 2rem; font-style: italic; 
   color: #fff;
   text-shadow: 0 0 22px rgba(194, 24, 91, 0.6);
 }
+
+/* ---------- Music player card (closing) ---------- */
+.player {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  width: min(720px, 100%);
+  padding: 1.6rem;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(40, 40, 46, 0.75), rgba(10, 10, 12, 0.8));
+}
+.player-cover {
+  flex: 0 0 260px;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(194, 24, 91, 0.25);
+}
+.player-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.player-body { flex: 1; min-width: 0; text-align: left; }
+.player-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.song-title { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1.2; }
+.song-artist { font-family: "Segoe UI", system-ui, sans-serif; font-size: 1.05rem; color: #b8b0b6; }
+.player-heart { font-size: 1.3rem; }
+
+.progress { margin-top: 1.6rem; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); }
+.progress-fill {
+  position: relative; height: 100%; width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--rose-deep), var(--blush));
+}
+.progress-knob {
+  position: absolute; right: -6px; top: 50%;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: #fff; transform: translateY(-50%);
+  box-shadow: 0 0 10px rgba(244, 167, 185, 0.8);
+}
+.times {
+  display: flex; justify-content: space-between;
+  font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.8rem; color: #9d949a;
+  margin-top: 0.4rem;
+}
+.controls { display: flex; align-items: center; justify-content: center; gap: 2.2rem; margin: 1rem 0 1.2rem; }
+.controls svg { fill: #fff; }
+.ctl { width: 30px; height: 30px; opacity: 0.9; }
+.ctl-play {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+  box-shadow: 0 0 24px rgba(194, 24, 91, 0.5);
+}
+.ctl-play svg { width: 26px; height: 26px; }
+.volume { display: flex; align-items: center; gap: 0.7rem; color: #cfc6cb; }
+.volume svg { width: 20px; height: 20px; fill: currentColor; flex: 0 0 auto; }
+.vol-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); }
+.vol-fill { width: 35%; height: 100%; border-radius: 2px; background: #fff; }
+
+@media (max-width: 700px) {
+  .player { flex-direction: column; gap: 1.2rem; padding: 1.2rem; }
+  .player-cover { flex-basis: auto; width: 100%; }
+}

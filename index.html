@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <!-- Background music: loops at 35%, no controls -->
@@ -69,11 +69,37 @@
       <div id="stacks" class="stacks"></div>
     </section>
 
-    <!-- CLOSING -->
+    <!-- CLOSING: music player card -->
     <section class="closing">
-      <div class="closing-inner glass">
-        <h2 class="script">Here's to more years together</h2>
-        <p>I love you, today and every day after. 🖤🌹</p>
+      <div class="player glass">
+        <div class="player-cover">
+          <img src="photos/cover.jpg" alt="Aiman and Aichelle" />
+        </div>
+        <div class="player-body">
+          <div class="player-top">
+            <div>
+              <p class="song-title">Crashing</p>
+              <p class="song-artist">Kyle Juliano</p>
+            </div>
+            <span class="player-heart" aria-hidden="true">🖤</span>
+          </div>
+          <div class="progress">
+            <div class="progress-fill"><span class="progress-knob"></span></div>
+          </div>
+          <div class="times"><span id="tCur">0:00</span><span id="tEnd">3:46</span></div>
+          <div class="controls" aria-hidden="true">
+            <svg class="ctl" viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg>
+            <div class="ctl-play">
+              <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </div>
+            <svg class="ctl" viewBox="0 0 24 24"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg>
+          </div>
+          <div class="volume" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/></svg>
+            <div class="vol-bar"><div class="vol-fill"></div></div>
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -88,6 +114,6 @@
     <button class="lb-btn lb-next" aria-label="Next">›</button>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
