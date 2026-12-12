@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background music: loops at 35%, no controls -->
+  <audio id="bgm" src="music/killswitch-lullaby.mp3" loop preload="auto"></audio>
+
+  <!-- Falling petals layer -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <!-- Opening gate (needed so the browser lets the music start) -->
+  <div id="gate" class="gate">
+    <div class="gate-card glass">
+      <div class="rose-icon" aria-hidden="true">🌹</div>
+      <p class="gate-small">something made just for you</p>
+      <h2 class="script">For You, My Love</h2>
+      <button id="openBtn" class="btn">Open your gift</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="flower-corner tl" aria-hidden="true"></div>
+      <div class="flower-corner br" aria-hidden="true"></div>
+      <div class="hero-inner glass">
+        <p class="eyebrow">today is all about you</p>
+        <h1 class="script">Happy Birthday</h1>
+        <p class="subtitle">my love, my favorite person, my everything</p>
+        <div class="divider" aria-hidden="true"><span>✿</span></div>
+        <a href="#album" class="btn ghost">See our memories ↓</a>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="letter-section">
+      <div class="letter glass">
+        <h2 class="script">A little letter</h2>
+        <p>
+          Happy birthday to the one who makes every ordinary day feel like a celebration.
+          Thank you for the laughs, the late-night talks, the random adventures, and for
+          always holding my hand through everything.
+        </p>
+        <p>
+          You dress in black, but you light up my whole world. I hope this year gives you
+          everything you deserve and more. I'll be right here, cheering for you, always.
+        </p>
+        <p class="sign">— with all my love 🖤</p>
+      </div>
+    </section>
+
+    <!-- ALBUM -->
+    <section id="album" class="album-section">
+      <h2 class="script section-title">Our Album</h2>
+      <p class="section-sub">hover a stack to spread the memories · click any photo to view it</p>
+      <div id="stacks" class="stacks"></div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing">
+      <div class="closing-inner glass">
+        <h2 class="script">Here's to more years together</h2>
+        <p>I love you, today and every day after. 🖤🌹</p>
+      </div>
+    </section>
+
+    <footer>made with love, just for you</footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+    <img id="lbImg" alt="Memory" />
+    <button class="lb-btn lb-next" aria-label="Next">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
