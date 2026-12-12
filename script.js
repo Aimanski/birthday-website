@@ -8,13 +8,15 @@ const STACK_NAMES = ["Night Outs", "Just Us", "Little Moments", "Dates", "Advent
 const bgm = document.getElementById("bgm");
 bgm.volume = MUSIC_VOLUME;
 let musicStarted = false;
+let songPlaying = false; // true while "Crashing" plays in the player card
 
 function startMusic() {
+  if (songPlaying) return;
   bgm.volume = MUSIC_VOLUME;
   bgm.play().then(() => { musicStarted = true; }).catch(() => {});
 }
-// If anything pauses it (e.g. a media key), start it again
-bgm.addEventListener("pause", () => { if (musicStarted) startMusic(); });
+// If anything pauses it (e.g. a media key), start it again, unless "Crashing" is playing
+bgm.addEventListener("pause", () => { if (musicStarted && !songPlaying) startMusic(); });
 // Keep the volume locked at 35%
 bgm.addEventListener("volumechange", () => {
   if (bgm.muted) bgm.muted = false;
@@ -148,14 +150,77 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") step(1);
 });
 
-// ---------- Music player card: animated progress ----------
-const SONG_LENGTH = 226; // seconds shown as 3:46
+// ---------- Music player card: plays "Crashing" ----------
+// Paused by default. While it plays, the background music goes silent;
+// when it is paused or ends, the background music comes back on its own.
+const song = document.getElementById("song");
+const SONG_VOLUME = 0.8;
+song.volume = SONG_VOLUME;
+
+const playBtn = document.getElementById("playBtn");
+const progress = document.querySelector(".progress");
 const fill = document.querySelector(".progress-fill");
 const tCur = document.getElementById("tCur");
+const tEnd = document.getElementById("tEnd");
+const volFill = document.querySelector(".vol-fill");
+const volBar = document.querySelector(".vol-bar");
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const playerStart = Date.now();
-setInterval(() => {
-  const t = ((Date.now() - playerStart) / 1000) % SONG_LENGTH;
-  fill.style.width = (t / SONG_LENGTH) * 100 + "%";
-  tCur.textContent = fmt(t);
-}, 500);
+
+const ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
+const ICON_PAUSE = '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
+
+function setPlayIcon(playing) {
+  playBtn.querySelector("svg").innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  playBtn.setAttribute("aria-label", playing ? "Pause Crashing" : "Play Crashing");
+  document.querySelector(".player").classList.toggle("playing", playing);
+}
+setPlayIcon(false);
+
+playBtn.addEventListener("click", () => {
+  if (song.paused) song.play().catch(() => {});
+  else song.pause();
+});
+
+song.addEventListener("play", () => {
+  songPlaying = true;
+  bgm.pause();
+  setPlayIcon(true);
+});
+function resumeBackground() {
+  songPlaying = false;
+  setPlayIcon(false);
+  if (musicStarted) startMusic();
+}
+song.addEventListener("pause", resumeBackground);
+song.addEventListener("ended", () => { song.currentTime = 0; resumeBackground(); });
+
+// progress + times
+song.addEventListener("loadedmetadata", () => { tEnd.textContent = fmt(song.duration); });
+song.addEventListener("timeupdate", () => {
+  if (!song.duration) return;
+  fill.style.width = (song.currentTime / song.duration) * 100 + "%";
+  tCur.textContent = fmt(song.currentTime);
+});
+
+// click the bar to jump
+progress.addEventListener("click", e => {
+  if (!song.duration) return;
+  const r = progress.getBoundingClientRect();
+  song.currentTime = ((e.clientX - r.left) / r.width) * song.duration;
+});
+
+// rewind / forward 10 seconds
+document.getElementById("backBtn").addEventListener("click", () => {
+  song.currentTime = Math.max(0, song.currentTime - 10);
+});
+document.getElementById("fwdBtn").addEventListener("click", () => {
+  if (song.duration) song.currentTime = Math.min(song.duration - 0.5, song.currentTime + 10);
+});
+
+// volume bar for "Crashing"
+volFill.style.width = SONG_VOLUME * 100 + "%";
+volBar.addEventListener("click", e => {
+  const r = volBar.getBoundingClientRect();
+  song.volume = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  volFill.style.width = song.volume * 100 + "%";
+});

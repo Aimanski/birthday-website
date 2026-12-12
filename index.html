@@ -7,11 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <!-- Background music: loops at 35%, no controls -->
   <audio id="bgm" src="music/killswitch-lullaby.mp3" loop preload="auto"></audio>
+  <!-- "Crashing" for the player card: paused until someone presses play -->
+  <audio id="song" src="music/crashing.mp3" preload="metadata"></audio>
 
   <!-- Falling petals layer -->
   <div class="petals" aria-hidden="true"></div>
@@ -86,15 +88,13 @@
           <div class="progress">
             <div class="progress-fill"><span class="progress-knob"></span></div>
           </div>
-          <div class="times"><span id="tCur">0:00</span><span id="tEnd">3:46</span></div>
-          <div class="controls" aria-hidden="true">
-            <svg class="ctl" viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg>
-            <div class="ctl-play">
-              <svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-            </div>
-            <svg class="ctl" viewBox="0 0 24 24"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg>
+          <div class="times"><span id="tCur">0:00</span><span id="tEnd">0:00</span></div>
+          <div class="controls">
+            <button id="backBtn" class="ctl" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg></button>
+            <button id="playBtn" class="ctl-play" aria-label="Play Crashing"><svg viewBox="0 0 24 24"></svg></button>
+            <button id="fwdBtn" class="ctl" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
           </div>
-          <div class="volume" aria-hidden="true">
+          <div class="volume">
             <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/></svg>
             <div class="vol-bar"><div class="vol-fill"></div></div>
             <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>
@@ -114,6 +114,6 @@
     <button class="lb-btn lb-next" aria-label="Next">›</button>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
