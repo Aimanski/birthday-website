@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>Happy Birthday, Aichelle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <!-- Background music: loops at 35%, no controls -->
@@ -46,7 +46,7 @@
     <!-- LETTER -->
     <section class="letter-section">
       <div class="letter glass">
-        <h2 class="script">A letter for my B-Day Girl</h2>
+        <h2 class="script">A letter for my <span class="nowrap">B-Day Girl</span></h2>
         <p>
           Happy birthday, my Aichelle. I hope you're blessed with a beautiful future and that
           every single one of your dreams comes true. Whatever happens, I'm always here for you.
@@ -67,7 +67,7 @@
     <!-- ALBUM -->
     <section id="album" class="album-section">
       <h2 class="script section-title">Our Album</h2>
-      <p class="section-sub">hover a stack to spread the memories · click any photo to view it</p>
+      <p class="section-sub"><span class="hint-desktop">hover a stack to spread the memories · click any photo to view it</span><span class="hint-touch">tap a stack to spread the memories · tap a photo to view it</span></p>
       <div id="stacks" class="stacks"></div>
     </section>
 
@@ -114,6 +114,6 @@
     <button class="lb-btn lb-next" aria-label="Next">›</button>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

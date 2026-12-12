@@ -93,10 +93,11 @@ for (let s = 0; s < Math.ceil(photos.length / PER_STACK); s++) {
     card.style.setProperty("--dx", `${(Math.random() * 10 - 5).toFixed(0)}px`);
     card.style.setProperty("--dy", `${(Math.random() * 8 - 4).toFixed(0)}px`);
     // hover: a fanned-out hand of cards
-    card.style.setProperty("--fan-rot", `${offset * 9}deg`);
-    card.style.setProperty("--fan-x", `${offset * 38}px`);
-    card.style.setProperty("--fan-y", `${Math.abs(offset) * 10}px`);
+    // fan spacing comes from CSS (--fan-step etc.) so it can shrink on phones
+    card.style.setProperty("--k", offset);
+    card.style.setProperty("--absk", Math.abs(offset));
     card.style.zIndex = i + 1;
+    card.style.setProperty("--z", i + 1);
 
     const img = document.createElement("img");
     img.src = src;
@@ -224,3 +225,14 @@ volBar.addEventListener("click", e => {
   song.volume = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
   volFill.style.width = song.volume * 100 + "%";
 });
+
+// ---------- Touch: tap outside an open stack to close it ----------
+document.addEventListener("click", e => {
+  if (!e.target.closest(".stack")) {
+    document.querySelectorAll(".stack.open").forEach(s => s.classList.remove("open"));
+  }
+});
+// ---------- Block pinch-zoom on iPhone (Safari ignores user-scalable=no) ----------
+["gesturestart", "gesturechange"].forEach(evt =>
+  document.addEventListener(evt, e => e.preventDefault(), { passive: false })
+);

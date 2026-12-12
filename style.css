@@ -344,3 +344,76 @@ footer { text-align: center; color: #6f6361; padding: 2rem; font-style: italic; 
 /* cover gently pulses while the song plays */
 .player.playing .player-cover { animation: beat 1.6s ease-in-out infinite; }
 @keyframes beat { 50% { box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 46px rgba(194, 24, 91, 0.55); } }
+
+/* =====================================================
+   Responsive fixes (phones)
+   ===================================================== */
+html, body { max-width: 100%; overflow-x: hidden; }
+html { touch-action: pan-y; -webkit-text-size-adjust: 100%; }
+main, section { overflow-x: clip; }
+.nowrap { white-space: nowrap; }
+
+/* fan spacing, adjustable per screen size */
+:root { --fan-step: 38px; --fan-drop: 10px; --fan-turn: 9deg; }
+.card {
+  --fan-x: calc(var(--k) * var(--fan-step));
+  --fan-y: calc(var(--absk) * var(--fan-drop));
+  --fan-rot: calc(var(--k) * var(--fan-turn));
+}
+
+.hint-touch { display: none; }
+@media (hover: none) {
+  .hint-desktop { display: none; }
+  .hint-touch { display: inline; }
+  /* no sticky hover effects on touch screens */
+  .stack:hover:not(.open) .card { transform: rotate(var(--rot)) translate(var(--dx), var(--dy)); }
+  .stack:hover:not(.open) .stack-label { opacity: 1; }
+  .stack.open .card:hover { transform: rotate(var(--fan-rot)) translate(var(--fan-x), var(--fan-y)) !important; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7); }
+  .stack:not(.open) .card:hover { transform: rotate(var(--rot)) translate(var(--dx), var(--dy)) !important; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7); }
+  .stack .card:hover img { filter: grayscale(25%) contrast(1.05); }
+  .stack .card:hover { z-index: var(--z) !important; }
+}
+
+@media (max-width: 700px) {
+  body { font-size: 1.08rem; }
+
+  /* hero */
+  .hero { min-height: 100svh; padding: 1.2rem; }
+  .hero-inner { width: 100%; padding: 2.2rem 1.4rem; }
+  .flower-corner { width: 170px; height: 170px; }
+  .flower-corner { zoom: 0.7; }
+  .subtitle { font-size: 1.15rem; }
+
+  /* letter */
+  .letter-section { padding: 2.5rem 1rem; }
+  .letter { width: 100%; padding: 2rem 1.4rem; }
+  .letter h2 { font-size: 2.4rem; line-height: 1.2; }
+
+  /* album: one stack per row, cards sized to the screen */
+  :root {
+    --card-w: 58vw;
+    --card-h: calc(58vw * 1.32);
+    --fan-step: 5.5vw;
+    --fan-drop: 6px;
+    --fan-turn: 5deg;
+  }
+  .album-section { padding: 2.5rem 0 4rem; }
+  .section-sub { padding: 0 1.2rem; margin-bottom: 1.5rem; font-size: 1rem; }
+  .stacks { flex-direction: column; align-items: center; gap: 3rem; padding: 1rem 0; }
+  .card { padding: 8px 8px 28px; }
+
+  /* player card */
+  .closing { padding: 2rem 1rem 3rem; }
+  .player { width: 100%; padding: 1rem; gap: 1rem; border-radius: 22px; }
+  .player-cover { width: 100%; border-radius: 14px; }
+  .player-body { width: 100%; padding: 0 0.3rem 0.4rem; }
+  .song-title { font-size: 1.4rem; }
+  .progress { margin-top: 1.1rem; }
+  .controls { gap: 2.6rem; margin: 0.9rem 0 1rem; }
+
+  /* lightbox */
+  .lightbox img { max-width: 94vw; max-height: 75vh; }
+  .lb-prev, .lb-next { top: auto; bottom: 28px; }
+  .lb-prev { left: calc(50% - 70px); }
+  .lb-next { right: calc(50% - 70px); }
+}
