@@ -147,3 +147,15 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
 });
+
+// ---------- Music player card: animated progress ----------
+const SONG_LENGTH = 226; // seconds shown as 3:46
+const fill = document.querySelector(".progress-fill");
+const tCur = document.getElementById("tCur");
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const playerStart = Date.now();
+setInterval(() => {
+  const t = ((Date.now() - playerStart) / 1000) % SONG_LENGTH;
+  fill.style.width = (t / SONG_LENGTH) * 100 + "%";
+  tCur.textContent = fmt(t);
+}, 500);
