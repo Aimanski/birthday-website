@@ -330,3 +330,17 @@ footer { text-align: center; color: #6f6361; padding: 2rem; font-style: italic; 
   .player { flex-direction: column; gap: 1.2rem; padding: 1.2rem; }
   .player-cover { flex-basis: auto; width: 100%; }
 }
+
+/* player buttons are real buttons now */
+.controls button { border: 0; padding: 0; cursor: pointer; color: #fff; }
+.controls .ctl { background: none; display: grid; place-items: center; transition: transform 0.2s, opacity 0.2s; }
+.controls .ctl svg { width: 30px; height: 30px; }
+.controls .ctl:hover { transform: scale(1.12); opacity: 1; }
+.controls .ctl-play { transition: transform 0.2s, box-shadow 0.3s; }
+.controls .ctl-play:hover { transform: scale(1.08); box-shadow: 0 0 34px rgba(194, 24, 91, 0.75); }
+.progress, .vol-bar { cursor: pointer; position: relative; }
+.progress::before, .vol-bar::before { content: ""; position: absolute; inset: -8px 0; } /* bigger click area */
+.progress-fill { transition: width 0.25s linear; }
+/* cover gently pulses while the song plays */
+.player.playing .player-cover { animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 50% { box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 46px rgba(194, 24, 91, 0.55); } }
